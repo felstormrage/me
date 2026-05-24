@@ -3,7 +3,7 @@ import blogatto/config/markdown
 import blogatto/config/robots
 import blogatto/config/sitemap
 import blogatto/post.{type Post}
-import gleam/int
+import gleam/list
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
@@ -49,7 +49,7 @@ fn home_view(_posts: List(Post(Nil))) -> Element(Nil) {
     html.section([attribute.class("")], [
       html.div([], [
         html.h3([attribute.class("text-lg font-bold")], [
-          html.text("Nithin Reddy"),
+          html.text("P G Nithin Reddy"),
         ]),
         html.p([attribute.class("text-muted-foreground leading-none")], [
           html.text("Full Stack Web Developer"),
@@ -57,12 +57,7 @@ fn home_view(_posts: List(Post(Nil))) -> Element(Nil) {
       ]),
       html.p([], [
         html.text(
-          "Hi, I'm Nithin — a full-stack developer and automation enthusiast based in Bangalore, India.",
-        ),
-        html.br([]),
-        html.br([]),
-        html.text(
-          "I solve business problems with clean code and thoughtful design. My ",
+          "Currently curating the ultimate toolbelt for the AI era: FP + Datastar + SQLite + DDD. The goal? Shipping bug-free SaaS faster and more efficiently.",
         ),
         html.a(
           [attribute.href(site_path("/projects")), attribute.class("link")],
@@ -71,14 +66,38 @@ fn home_view(_posts: List(Post(Nil))) -> Element(Nil) {
           ],
         ),
         html.text(
-          " are focused on user experience, scalability, and building products that matter.",
+          " cover SaaS, developer tools, gaming infrastructure, and systems programming.",
         ),
         html.br([]),
         html.br([]),
-        html.text(
-          "Currently, I'm building products and helping teams scale their ideas. ",
+        html.a(
+          [
+            attribute.href("mailto:reddy.nithinpg@gmail.com"),
+            attribute.class("link"),
+          ],
+          [html.text("reddy.nithinpg@gmail.com")],
         ),
-        html.text("Let's work together!"),
+        html.text(" · "),
+        html.a(
+          [
+            attribute.href("https://www.linkedin.com/in/rednithin/"),
+            attribute.class("link"),
+          ],
+          [html.text("linkedin")],
+        ),
+        html.text(" · "),
+        html.a(
+          [
+            attribute.href("https://github.com/felstormrage"),
+            attribute.class("link"),
+          ],
+          [html.text("github")],
+        ),
+        html.text(" · "),
+        html.a(
+          [attribute.href("https://rednithin.com"), attribute.class("link")],
+          [html.text("rednithin.com")],
+        ),
       ]),
     ]),
     html.div([attribute.class("")], []),
@@ -87,13 +106,55 @@ fn home_view(_posts: List(Post(Nil))) -> Element(Nil) {
         html.text("Experience"),
       ]),
       html.div([attribute.class("space-y-6")], [
-        experience_item("SDE-II", "Durianpay", "Dec 2021 - Jan 2023", "Remote"),
-        experience_item("SDE-II", "Instamojo", "Jan 2019 - Dec 2021", "Remote"),
+        experience_item(
+          "SDE-III",
+          "Abnormal.ai",
+          "May 2023 - Present",
+          "Remote",
+          "Golang, Python, React, Kafka, OpenSearch, pSQL",
+          [
+            "Launched Graymail for GSuite and built a parallel Go scoring service.",
+            "Platformized REST APIs and webhooks to support net new use cases.",
+            "Revamped REST API token management with multi-token self-serve flows and ABAC authorization.",
+          ],
+          "https://abnormalsecurity.com/",
+        ),
+        experience_item(
+          "SDE-II",
+          "Durianpay",
+          "Dec 2021 - Jan 2023",
+          "Remote",
+          "Golang, Vue, Postgres, Influx, Kafka",
+          [
+            "Increased payment success rates with dynamic routing and an API retry mechanism.",
+            "Reduced on-call resolution time with distributed tracing and a payment lifecycle dashboard.",
+            "Implemented a wallet microservice with top-ups and disbursements to multiple banks.",
+          ],
+          "https://durianpay.id/",
+        ),
+        experience_item(
+          "SDE-II",
+          "Instamojo",
+          "Jan 2019 - Dec 2021",
+          "Remote",
+          "React, Koa, Express, Redux, Postgres",
+          [
+            "Built the React SEO-optimized Storefront service with SSR and multi-theme support.",
+            "Added discount links, referral programs, and abandoned cart flows.",
+            "Designed RBAC to enable sub-user functionality.",
+          ],
+          "https://www.instamojo.com/",
+        ),
         experience_item(
           "SDE Intern",
           "Mediatek",
           "Mar 2018 - Jul 2018",
           "Taipei, Taiwan",
+          "React, Redux, Express, MongoDB",
+          [
+            "Implemented a Contractor Management System to streamline onboarding and performance evaluation.",
+          ],
+          "https://www.mediatek.com/",
         ),
       ]),
     ]),
@@ -131,12 +192,75 @@ fn projects_view(_posts: List(Post(Nil))) -> Element(Nil) {
   page_layout(title: "Projects", page_title: "Projects", body: [
     html.div([attribute.class("space-y-12")], [
       project_item(
-        "Durianpay Payment Platform",
-        "Infrastructure and payments",
-        2021,
+        "Turnu.dev",
+        "Turn-based gaming website built with Gleam.",
+        "2026 - Present",
+        "Gleam",
+        [],
+        "https://turnu.dev",
       ),
-      project_item("Instamojo Storefront", "E-commerce platform", 2019),
-      project_item("initthyself", "SaaS product for creators", 2023),
+      project_item(
+        "Initthyself",
+        "SaaS product for influencers to sell courses and conduct one-on-one calls.",
+        "2026 - Present",
+        "Next.js, Turso",
+        [
+          "Generates around ~₹10K in monthly revenue.",
+          "Backed by the @init.programmer Instagram account with around 3.7K followers.",
+        ],
+        "https://initthyself.com",
+      ),
+      project_item(
+        "Incron",
+        "CLI daemon that automatically runs scripts from filesystem events.",
+        "Feb 2023",
+        "Rust",
+        [],
+        "https://github.com/felstormrage/incron",
+      ),
+      project_item(
+        "Judge",
+        "Online code judge using nsjail for sandboxing.",
+        "Aug 2021",
+        "Axum, Rust",
+        [],
+        "https://github.com/felstormrage/judge",
+      ),
+      project_item(
+        "Agni",
+        "uPnP server that broadcasts presence on the local network and serves media files.",
+        "Aug 2021",
+        "Actix, Rust",
+        [],
+        "https://github.com/felstormrage/agni",
+      ),
+      project_item(
+        "Rossa",
+        "Simple HTTP server CLI that renders the filesystem over HTTP.",
+        "Jun 2020",
+        "Warp, Rust",
+        [],
+        "https://github.com/felstormrage/rossa",
+      ),
+      project_item(
+        "Cryptic",
+        "Cryptocurrency backtesting and paper trading environment with ML-assisted analysis.",
+        "Apr 2019",
+        "Flask, RQ, TensorFlow, PyTorch, React",
+        [
+          "Includes technical analysis with statistical indicators and deep learning.",
+          "Computes and reports periodic market sentiment.",
+        ],
+        "https://github.com/felstormrage/cryptic",
+      ),
+      project_item(
+        "Groovy UWP",
+        "Windows music metadata fetcher app with 13000+ downloads.",
+        "Apr 2017",
+        "C#, UWP",
+        [],
+        "https://github.com/felstormrage/Groovy",
+      ),
     ]),
   ])
 }
@@ -171,6 +295,9 @@ fn experience_item(
   company: String,
   date: String,
   location: String,
+  technologies: String,
+  highlights: List(String),
+  company_url: String,
 ) -> Element(Nil) {
   html.div(
     [
@@ -192,8 +319,18 @@ fn experience_item(
       html.div([], [
         html.p([], [html.text(role)]),
         html.p([attribute.class("text-muted-foreground")], [
-          html.text(company <> " - " <> location),
+          html.a([attribute.href(company_url), attribute.class("link")], [
+            html.text(company),
+          ]),
+          html.text(" - " <> location),
         ]),
+        html.p([attribute.class("text-sm text-muted-foreground")], [
+          html.text(technologies),
+        ]),
+        html.ul(
+          [attribute.class("mt-2 space-y-1 text-sm text-muted-foreground")],
+          list.map(highlights, fn(item) { html.li([], [html.text(item)]) }),
+        ),
       ]),
     ],
   )
@@ -233,11 +370,18 @@ fn writing_item(
   )
 }
 
-fn project_item(title: String, description: String, year: Int) -> Element(Nil) {
+fn project_item(
+  title: String,
+  description: String,
+  date: String,
+  technologies: String,
+  highlights: List(String),
+  url: String,
+) -> Element(Nil) {
   html.div([attribute.class("relative flex flex-col gap-6 lg:flex-row")], [
     html.a(
       [
-        attribute.href("#"),
+        attribute.href(url),
         attribute.class("group top-20 h-fit lg:sticky lg:flex-1"),
       ],
       [
@@ -263,8 +407,15 @@ fn project_item(title: String, description: String, year: Int) -> Element(Nil) {
     html.div([attribute.class("lg:flex-1")], [
       html.p([], [html.text(description)]),
       html.p([attribute.class("text-sm text-muted-foreground mt-4")], [
-        html.text("Completed in " <> int.to_string(year)),
+        html.text(technologies),
       ]),
+      html.p([attribute.class("text-sm text-muted-foreground mt-4")], [
+        html.text(date),
+      ]),
+      html.ul(
+        [attribute.class("mt-3 space-y-1 text-sm text-muted-foreground")],
+        list.map(highlights, fn(item) { html.li([], [html.text(item)]) }),
+      ),
     ]),
   ])
 }
@@ -393,7 +544,7 @@ fn page_layout(
             html.text("IST --:--"),
           ]),
           html.p([attribute.class("text-muted-foreground text-sm")], [
-            html.text("Bangalore, IN"),
+            html.text("Bangalore - 560100"),
           ]),
         ]),
         html.script([attribute.src(site_path("/clock.js"))], ""),
